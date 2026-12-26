@@ -1,0 +1,95 @@
+version: 2
+
+models:
+
+  - name: mart_annual_approaches
+    description: Annual Earth close approach statistics.
+
+    columns:
+      - name: year
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_approaches
+        data_tests:
+          - not_null
+
+  - name: mart_asteroid_statistics
+    description: Close approach statistics per asteroid.
+
+    columns:
+      - name: asteroid_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: total_approaches
+        data_tests:
+          - not_null
+
+  - name: mart_closest_approaches
+    description: Earth close approaches ranked by distance.
+
+    columns:
+      - name: close_approach_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: proximity_rank
+        data_tests:
+          - unique
+          - not_null
+
+      - name: proximity_category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - within_lunar_distance
+                  - 1_to_5_ld
+                  - 5_to_10_ld
+                  - 10_plus_ld
+  - name: mart_potentially_hazardous
+    description: Current catalog of potentially hazardous asteroids.
+
+    columns:
+      - name: asteroid_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: is_potentially_hazardous
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true]
+                quote: false
+
+      - name: diameter_category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - unknown
+                  - under_140m
+                  - 140m_to_1km
+                  - 1km_to_10km
+                  - 10km_plus
+
+  - name: mart_data_quality
+    description: Current data quality monitoring metrics.
+
+    columns:
+      - name: metric_name
+        data_tests:
+          - unique
+          - not_null
+
+      - name: affected_percentage
+        data_tests:
+          - not_null
