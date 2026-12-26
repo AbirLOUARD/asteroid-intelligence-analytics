@@ -1,0 +1,77 @@
+version: 2
+
+models:
+
+  - name: dim_asteroid
+    description: Current near-Earth asteroid dimension.
+
+    columns:
+
+      - name: asteroid_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: asteroid_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: diameter_method
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - catalog_reported
+                  - estimated
+                  - unknown
+
+  - name: dim_date
+    description: Continuous calendar dimension.
+
+    columns:
+
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_close_approaches
+    description: One record per asteroid Earth close approach.
+
+    columns:
+
+      - name: close_approach_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: asteroid_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_asteroid')
+                field: asteroid_key
+
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+
+      - name: approach_count
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1]
+                quote: false
