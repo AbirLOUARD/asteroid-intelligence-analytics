@@ -1,0 +1,28 @@
+name: asteroid_analytics
+version: '1.0.0'
+config-version: 2
+
+profile: asteroid_analytics
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  asteroid_analytics:
+
+    staging:
+      +materialized: view
+      +schema: silver
+
+    intermediate:
+      +materialized: view
+      +schema: silver
+
+    marts:
+      +materialized: table
+      +schema: gold

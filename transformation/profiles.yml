@@ -1,0 +1,11 @@
+asteroid_analytics:
+
+  target: dev
+
+  outputs:
+
+    dev:
+      type: duckdb
+      path: ../data/asteroid.duckdb
+      schema: main
+      threads: 4

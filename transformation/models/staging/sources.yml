@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    description: Raw data extracted from NASA JPL APIs.
+
+    tables:
+      - name: raw_close_approaches
+        description: Asteroid close approach records from CAD API.
+
+      - name: raw_asteroids
+        description: Near-Earth asteroid catalog from SBDB API.
+
+      - name: raw_ingestion_metadata
+        description: Metadata of successful ingestion runs.
