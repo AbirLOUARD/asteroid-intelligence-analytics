@@ -1,0 +1,49 @@
+version: 2
+
+models:
+
+  - name: stg_asteroids
+    description: Standardized near-Earth asteroid catalog.
+
+    columns:
+
+      - name: asteroid_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: asteroid_designation
+        data_tests:
+          - unique
+          - not_null
+
+      - name: orbital_class
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['APO', 'AMO', 'ATE', 'IEO']
+
+  - name: stg_close_approaches
+    description: Standardized asteroid close approach records.
+
+    columns:
+
+      - name: asteroid_designation
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_asteroids')
+                field: asteroid_designation
+
+      - name: julian_date
+        data_tests:
+          - not_null
+
+      - name: close_approach_at
+        data_tests:
+          - not_null
+
+      - name: distance_au
+        data_tests:
+          - not_null
