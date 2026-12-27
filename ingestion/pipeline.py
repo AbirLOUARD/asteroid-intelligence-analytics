@@ -1,3 +1,4 @@
+
 import logging
 
 from uuid import uuid4
@@ -20,6 +21,10 @@ from ingestion.load import (
     log_ingestion
 )
 
+from ingestion.history import (
+    initialize_history,
+    append_asteroid_snapshot
+)
 
 logging.basicConfig(
     level=logging.INFO,
@@ -36,17 +41,16 @@ def main():
     logger.info("Pipeline started")
     logger.info("Run ID: %s", run_id)
 
-    # Extract
     cad = fetch_data(CAD_URL, CAD_PARAMS)
     sbdb = fetch_data(SBDB_URL, SBDB_PARAMS)
 
-    # Load
     conn = get_connection()
 
     try:
 
         initialize_database(conn)
         initialize_metadata(conn)
+        initialize_history(conn)
 
         conn.execute("BEGIN TRANSACTION")
 
@@ -76,6 +80,12 @@ def main():
                 "raw_asteroids"
             )
 
+            append_asteroid_snapshot(
+                conn,
+                run_id,
+                ingested_at
+            )
+
             log_ingestion(
                 conn,
                 run_id,
@@ -91,7 +101,9 @@ def main():
         except Exception:
 
             conn.execute("ROLLBACK")
+
             logger.exception("Transaction failed")
+
             raise
 
     finally:

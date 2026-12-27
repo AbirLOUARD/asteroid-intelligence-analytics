@@ -93,3 +93,29 @@ models:
       - name: affected_percentage
         data_tests:
           - not_null
+
+  - name: mart_asteroid_changes_history
+    description: Incremental history of asteroid catalog changes.
+
+    columns:
+      - name: comparison_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_asteroid_snapshot_pairs')
+                field: comparison_id
+
+      - name: current_run_id
+        data_tests:
+          - not_null
+          - unique
+
+      - name: compared_asteroids
+        data_tests:
+          - not_null
+
+      - name: change_rate_pct
+        data_tests:
+          - not_null

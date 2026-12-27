@@ -14,3 +14,6 @@ sources:
 
       - name: raw_ingestion_metadata
         description: Metadata of successful ingestion runs.
+
+      - name: raw_asteroids_history
+        description: Full historical snapshots of the JPL asteroid catalog.

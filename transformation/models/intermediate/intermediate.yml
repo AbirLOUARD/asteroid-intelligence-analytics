@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_asteroid_changes
+    description: Changes between the two latest comparable asteroid snapshots.
+
+    columns:
+      - name: asteroid_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: change_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - INSERT
+                  - UPDATE
+                  - DELETE
+                  - UNCHANGED
+
+  - name: int_asteroid_snapshot_pairs
+    description: Registry of consecutive asteroid snapshot comparisons.
+
+    columns:
+      - name: comparison_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: previous_run_id
+        data_tests:
+          - not_null
+
+      - name: current_run_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: comparison_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - READY
+                  - SCOPE_MISMATCH
+                  - ROW_COUNT_MISMATCH

@@ -1,12 +1,11 @@
+
 version: 2
 
 models:
-
   - name: stg_asteroids
-    description: Standardized near-Earth asteroid catalog.
+    description: Cleaned and typed asteroid catalog.
 
     columns:
-
       - name: asteroid_id
         data_tests:
           - unique
@@ -21,13 +20,16 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: ['APO', 'AMO', 'ATE', 'IEO']
+                values:
+                  - APO
+                  - AMO
+                  - ATE
+                  - IEO
 
   - name: stg_close_approaches
-    description: Standardized asteroid close approach records.
+    description: Cleaned and typed asteroid close approaches.
 
     columns:
-
       - name: asteroid_designation
         data_tests:
           - not_null
@@ -45,5 +47,21 @@ models:
           - not_null
 
       - name: distance_au
+        data_tests:
+          - not_null
+
+  - name: stg_asteroid_history
+    description: Typed historical asteroid snapshots with row hashes.
+
+    columns:
+      - name: run_id
+        data_tests:
+          - not_null
+
+      - name: asteroid_id
+        data_tests:
+          - not_null
+
+      - name: row_hash
         data_tests:
           - not_null
