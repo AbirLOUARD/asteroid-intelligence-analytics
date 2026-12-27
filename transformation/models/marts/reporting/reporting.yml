@@ -119,3 +119,61 @@ models:
       - name: change_rate_pct
         data_tests:
           - not_null
+
+  - name: mart_upcoming_approaches
+    description: >
+      Latest available NASA/JPL close approach forecasts
+      for the fixed 2027-2035 reporting horizon.
+
+    columns:
+      - name: future_approach_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: asteroid_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_asteroid')
+                field: asteroid_key
+
+      - name: close_approach_at
+        data_tests:
+          - not_null
+
+      - name: forecast_run_id
+        data_tests:
+          - not_null
+
+      - name: forecast_ingested_at
+        data_tests:
+          - not_null
+
+      - name: chronological_rank
+        data_tests:
+          - unique
+          - not_null
+
+      - name: proximity_rank
+        data_tests:
+          - unique
+          - not_null
+
+      - name: time_uncertainty_operator
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['=', '<', '>']
+
+      - name: proximity_category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - within_lunar_distance
+                  - 1_to_5_ld
+                  - 5_to_10_ld
+                  - 10_plus_ld

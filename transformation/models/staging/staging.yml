@@ -65,3 +65,27 @@ models:
       - name: row_hash
         data_tests:
           - not_null
+
+  - name: stg_future_close_approaches
+    description: Standardized predicted asteroid close approaches.
+
+    columns:
+      - name: asteroid_designation
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_asteroids')
+                field: asteroid_designation
+
+      - name: julian_date
+        data_tests:
+          - not_null
+
+      - name: close_approach_at
+        data_tests:
+          - not_null
+
+      - name: distance_au
+        data_tests:
+          - not_null

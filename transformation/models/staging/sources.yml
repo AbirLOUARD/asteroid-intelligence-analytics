@@ -17,3 +17,8 @@ sources:
 
       - name: raw_asteroids_history
         description: Full historical snapshots of the JPL asteroid catalog.
+      
+      - name: raw_future_close_approaches
+        description: >
+          NASA/JPL predicted Earth close approaches
+          for the period 2027-2035.

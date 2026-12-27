@@ -14,7 +14,12 @@ CAD_PARAMS = {
     "body": "Earth",
     "kind": "a"
 }
-
+FUTURE_CAD_PARAMS = {
+    "date-min": "2027-01-01",
+    "date-max": "2035-12-31",
+    "body": "Earth",
+    "kind": "a"
+}
 # SBDB configuration
 SBDB_URL = "https://ssd-api.jpl.nasa.gov/sbdb_query.api"
 
