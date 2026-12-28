@@ -1,0 +1,336 @@
+.console-shell::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 33% 56% at 49% 43%, #0c757b55, transparent 80%),
+    radial-gradient(ellipse 55% 70% at 107% 12%, #343e8c4f, transparent 74%),
+    radial-gradient(ellipse 40% 60% at -5% 89%, #13588742, transparent 80%),
+    url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22850%22%20height%3D%22650%22%20fill%3D%22%23bdecff%22%3E%3Ccircle%20cx%3D%22455%22%20cy%3D%22454%22%20r%3D%220.8%22%20opacity%3D%220.31%22/%3E%3Ccircle%20cx%3D%22495%22%20cy%3D%2289%22%20r%3D%221.1%22%20opacity%3D%220.62%22/%3E%3Ccircle%20cx%3D%2280%22%20cy%3D%2277%22%20r%3D%220.65%22%20opacity%3D%220.33%22/%3E%3Ccircle%20cx%3D%2275%22%20cy%3D%22643%22%20r%3D%220.8%22%20opacity%3D%220.62%22/%3E%3Ccircle%20cx%3D%22625%22%20cy%3D%2261%22%20r%3D%220.65%22%20opacity%3D%220.57%22/%3E%3Ccircle%20cx%3D%22131%22%20cy%3D%22336%22%20r%3D%220.65%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%22613%22%20cy%3D%2230%22%20r%3D%220.45%22%20opacity%3D%220.53%22/%3E%3Ccircle%20cx%3D%22732%22%20cy%3D%22166%22%20r%3D%220.65%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22627%22%20cy%3D%22568%22%20r%3D%221.1%22%20opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22654%22%20cy%3D%22369%22%20r%3D%221.1%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%22211%22%20cy%3D%22108%22%20r%3D%220.45%22%20opacity%3D%220.17%22/%3E%3Ccircle%20cx%3D%22349%22%20cy%3D%22638%22%20r%3D%220.8%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2222%22%20r%3D%220.65%22%20opacity%3D%220.54%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%22403%22%20r%3D%221.1%22%20opacity%3D%220.18%22/%3E%3Ccircle%20cx%3D%22379%22%20cy%3D%2262%22%20r%3D%220.8%22%20opacity%3D%220.18%22/%3E%3Ccircle%20cx%3D%22356%22%20cy%3D%22432%22%20r%3D%220.45%22%20opacity%3D%220.31%22/%3E%3Ccircle%20cx%3D%22751%22%20cy%3D%22554%22%20r%3D%220.45%22%20opacity%3D%220.27%22/%3E%3Ccircle%20cx%3D%22513%22%20cy%3D%22230%22%20r%3D%221.1%22%20opacity%3D%220.57%22/%3E%3Ccircle%20cx%3D%22466%22%20cy%3D%22162%22%20r%3D%220.45%22%20opacity%3D%220.38%22/%3E%3Ccircle%20cx%3D%22219%22%20cy%3D%22412%22%20r%3D%220.8%22%20opacity%3D%220.58%22/%3E%3Ccircle%20cx%3D%22552%22%20cy%3D%22158%22%20r%3D%220.8%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22124%22%20cy%3D%22434%22%20r%3D%220.65%22%20opacity%3D%220.38%22/%3E%3Ccircle%20cx%3D%22134%22%20cy%3D%22131%22%20r%3D%220.8%22%20opacity%3D%220.18%22/%3E%3Ccircle%20cx%3D%22505%22%20cy%3D%22246%22%20r%3D%220.45%22%20opacity%3D%220.21%22/%3E%3Ccircle%20cx%3D%22424%22%20cy%3D%22643%22%20r%3D%220.65%22%20opacity%3D%220.4%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22512%22%20r%3D%220.8%22%20opacity%3D%220.21%22/%3E%3Ccircle%20cx%3D%22603%22%20cy%3D%22488%22%20r%3D%220.45%22%20opacity%3D%220.29%22/%3E%3Ccircle%20cx%3D%22355%22%20cy%3D%22595%22%20r%3D%220.45%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22553%22%20cy%3D%22407%22%20r%3D%221.1%22%20opacity%3D%220.2%22/%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22635%22%20r%3D%221.1%22%20opacity%3D%220.38%22/%3E%3Ccircle%20cx%3D%22447%22%20cy%3D%22160%22%20r%3D%220.65%22%20opacity%3D%220.57%22/%3E%3Ccircle%20cx%3D%22494%22%20cy%3D%22264%22%20r%3D%220.65%22%20opacity%3D%220.37%22/%3E%3Ccircle%20cx%3D%22382%22%20cy%3D%22604%22%20r%3D%220.45%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22428%22%20cy%3D%22308%22%20r%3D%220.65%22%20opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%22469%22%20cy%3D%2253%22%20r%3D%220.8%22%20opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%22507%22%20r%3D%220.8%22%20opacity%3D%220.38%22/%3E%3Ccircle%20cx%3D%22421%22%20cy%3D%22372%22%20r%3D%221.1%22%20opacity%3D%220.61%22/%3E%3Ccircle%20cx%3D%22821%22%20cy%3D%22473%22%20r%3D%221.1%22%20opacity%3D%220.2%22/%3E%3Ccircle%20cx%3D%22144%22%20cy%3D%22502%22%20r%3D%220.45%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22614%22%20cy%3D%22327%22%20r%3D%220.65%22%20opacity%3D%220.26%22/%3E%3Ccircle%20cx%3D%22311%22%20cy%3D%22433%22%20r%3D%220.45%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22727%22%20cy%3D%22121%22%20r%3D%220.65%22%20opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%2236%22%20cy%3D%22287%22%20r%3D%220.8%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22324%22%20cy%3D%22517%22%20r%3D%221.1%22%20opacity%3D%220.54%22/%3E%3Ccircle%20cx%3D%22645%22%20cy%3D%2231%22%20r%3D%220.45%22%20opacity%3D%220.39%22/%3E%3Ccircle%20cx%3D%22636%22%20cy%3D%22170%22%20r%3D%220.8%22%20opacity%3D%220.37%22/%3E%3Ccircle%20cx%3D%22836%22%20cy%3D%22323%22%20r%3D%220.65%22%20opacity%3D%220.27%22/%3E%3Ccircle%20cx%3D%2287%22%20cy%3D%2227%22%20r%3D%220.65%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22348%22%20cy%3D%22424%22%20r%3D%220.65%22%20opacity%3D%220.5%22/%3E%3Ccircle%20cx%3D%22387%22%20cy%3D%22434%22%20r%3D%220.65%22%20opacity%3D%220.39%22/%3E%3Ccircle%20cx%3D%22273%22%20cy%3D%22609%22%20r%3D%221.1%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%22391%22%20cy%3D%22221%22%20r%3D%220.45%22%20opacity%3D%220.47%22/%3E%3Ccircle%20cx%3D%22315%22%20cy%3D%22261%22%20r%3D%220.45%22%20opacity%3D%220.36%22/%3E%3Ccircle%20cx%3D%22764%22%20cy%3D%22441%22%20r%3D%220.45%22%20opacity%3D%220.16%22/%3E%3Ccircle%20cx%3D%22295%22%20cy%3D%22111%22%20r%3D%221.1%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22238%22%20cy%3D%22489%22%20r%3D%221.1%22%20opacity%3D%220.52%22/%3E%3Ccircle%20cx%3D%22467%22%20cy%3D%22638%22%20r%3D%220.65%22%20opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22607%22%20cy%3D%22632%22%20r%3D%221.1%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%22579%22%20r%3D%220.65%22%20opacity%3D%220.33%22/%3E%3Ccircle%20cx%3D%22377%22%20cy%3D%22612%22%20r%3D%220.45%22%20opacity%3D%220.21%22/%3E%3Ccircle%20cx%3D%22304%22%20cy%3D%22494%22%20r%3D%221.1%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22178%22%20cy%3D%22440%22%20r%3D%221.1%22%20opacity%3D%220.17%22/%3E%3Ccircle%20cx%3D%22659%22%20cy%3D%22543%22%20r%3D%220.8%22%20opacity%3D%220.47%22/%3E%3Ccircle%20cx%3D%22230%22%20cy%3D%22151%22%20r%3D%220.45%22%20opacity%3D%220.25%22/%3E%3Ccircle%20cx%3D%22832%22%20cy%3D%22479%22%20r%3D%221.1%22%20opacity%3D%220.22%22/%3E%3Ccircle%20cx%3D%22761%22%20cy%3D%2270%22%20r%3D%221.1%22%20opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%22310%22%20cy%3D%22595%22%20r%3D%220.8%22%20opacity%3D%220.33%22/%3E%3Ccircle%20cx%3D%22312%22%20cy%3D%22119%22%20r%3D%220.8%22%20opacity%3D%220.57%22/%3E%3Ccircle%20cx%3D%22736%22%20cy%3D%22346%22%20r%3D%220.8%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22349%22%20cy%3D%2292%22%20r%3D%220.8%22%20opacity%3D%220.36%22/%3E%3Ccircle%20cx%3D%22556%22%20cy%3D%22147%22%20r%3D%220.8%22%20opacity%3D%220.23%22/%3E%3Ccircle%20cx%3D%22523%22%20cy%3D%22123%22%20r%3D%220.65%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%22686%22%20cy%3D%22290%22%20r%3D%220.65%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22432%22%20cy%3D%22291%22%20r%3D%220.8%22%20opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%22403%22%20cy%3D%22307%22%20r%3D%220.45%22%20opacity%3D%220.46%22/%3E%3Ccircle%20cx%3D%22520%22%20cy%3D%22608%22%20r%3D%221.1%22%20opacity%3D%220.57%22/%3E%3Ccircle%20cx%3D%22159%22%20cy%3D%22562%22%20r%3D%221.1%22%20opacity%3D%220.2%22/%3E%3Ccircle%20cx%3D%22299%22%20cy%3D%22509%22%20r%3D%220.45%22%20opacity%3D%220.23%22/%3E%3Ccircle%20cx%3D%22259%22%20cy%3D%223%22%20r%3D%220.8%22%20opacity%3D%220.27%22/%3E%3Ccircle%20cx%3D%22331%22%20cy%3D%22429%22%20r%3D%220.45%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22114%22%20cy%3D%22385%22%20r%3D%220.8%22%20opacity%3D%220.15%22/%3E%3Ccircle%20cx%3D%22485%22%20cy%3D%22579%22%20r%3D%220.45%22%20opacity%3D%220.5%22/%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%22523%22%20r%3D%220.65%22%20opacity%3D%220.26%22/%3E%3Ccircle%20cx%3D%2211%22%20cy%3D%22293%22%20r%3D%220.65%22%20opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22699%22%20cy%3D%2241%22%20r%3D%221.1%22%20opacity%3D%220.55%22/%3E%3Ccircle%20cx%3D%22429%22%20cy%3D%2268%22%20r%3D%221.1%22%20opacity%3D%220.19%22/%3E%3Ccircle%20cx%3D%22680%22%20cy%3D%226%22%20r%3D%220.45%22%20opacity%3D%220.44%22/%3E%3Ccircle%20cx%3D%22701%22%20cy%3D%22603%22%20r%3D%220.45%22%20opacity%3D%220.54%22/%3E%3Ccircle%20cx%3D%22207%22%20cy%3D%22159%22%20r%3D%221.1%22%20opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%22827%22%20cy%3D%22321%22%20r%3D%221.1%22%20opacity%3D%220.2%22/%3E%3Ccircle%20cx%3D%22787%22%20cy%3D%22477%22%20r%3D%220.45%22%20opacity%3D%220.48%22/%3E%3Ccircle%20cx%3D%22658%22%20cy%3D%2273%22%20r%3D%220.8%22%20opacity%3D%220.4%22/%3E%3Ccircle%20cx%3D%22117%22%20cy%3D%2265%22%20r%3D%220.65%22%20opacity%3D%220.58%22/%3E%3Ccircle%20cx%3D%22485%22%20cy%3D%22198%22%20r%3D%221.1%22%20opacity%3D%220.18%22/%3E%3Ccircle%20cx%3D%2286%22%20cy%3D%22325%22%20r%3D%220.65%22%20opacity%3D%220.15%22/%3E%3Ccircle%20cx%3D%22844%22%20cy%3D%22194%22%20r%3D%220.8%22%20opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22234%22%20cy%3D%22495%22%20r%3D%220.65%22%20opacity%3D%220.37%22/%3E%3Ccircle%20cx%3D%22182%22%20cy%3D%22112%22%20r%3D%220.8%22%20opacity%3D%220.3%22/%3E%3Ccircle%20cx%3D%22122%22%20cy%3D%22438%22%20r%3D%220.8%22%20opacity%3D%220.52%22/%3E%3Ccircle%20cx%3D%22539%22%20cy%3D%22129%22%20r%3D%221.1%22%20opacity%3D%220.34%22/%3E%3Ccircle%20cx%3D%22332%22%20cy%3D%22328%22%20r%3D%221.1%22%20opacity%3D%220.29%22/%3E%3Ccircle%20cx%3D%22556%22%20cy%3D%22590%22%20r%3D%220.8%22%20opacity%3D%220.31%22/%3E%3Ccircle%20cx%3D%22623%22%20cy%3D%22297%22%20r%3D%220.8%22%20opacity%3D%220.55%22/%3E%3Ccircle%20cx%3D%22368%22%20cy%3D%22616%22%20r%3D%220.65%22%20opacity%3D%220.44%22/%3E%3Ccircle%20cx%3D%22635%22%20cy%3D%2249%22%20r%3D%220.65%22%20opacity%3D%220.38%22/%3E%3Ccircle%20cx%3D%22846%22%20cy%3D%22230%22%20r%3D%220.65%22%20opacity%3D%220.59%22/%3E%3Ccircle%20cx%3D%22207%22%20cy%3D%22574%22%20r%3D%220.45%22%20opacity%3D%220.19%22/%3E%3Ccircle%20cx%3D%22368%22%20cy%3D%2294%22%20r%3D%220.45%22%20opacity%3D%220.45%22/%3E%3Ccircle%20cx%3D%22729%22%20cy%3D%22646%22%20r%3D%221.1%22%20opacity%3D%220.43%22/%3E%3Ccircle%20cx%3D%22672%22%20cy%3D%22580%22%20r%3D%220.65%22%20opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22744%22%20cy%3D%22375%22%20r%3D%220.8%22%20opacity%3D%220.22%22/%3E%3Ccircle%20cx%3D%22677%22%20cy%3D%22319%22%20r%3D%220.65%22%20opacity%3D%220.26%22/%3E%3Ccircle%20cx%3D%22324%22%20cy%3D%22209%22%20r%3D%220.45%22%20opacity%3D%220.16%22/%3E%3Ccircle%20cx%3D%22651%22%20cy%3D%22154%22%20r%3D%220.65%22%20opacity%3D%220.34%22/%3E%3Ccircle%20cx%3D%22798%22%20cy%3D%22194%22%20r%3D%221.1%22%20opacity%3D%220.62%22/%3E%3Ccircle%20cx%3D%22381%22%20cy%3D%22128%22%20r%3D%221.1%22%20opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%22600%22%20cy%3D%2233%22%20r%3D%221.1%22%20opacity%3D%220.52%22/%3E%3Ccircle%20cx%3D%22788%22%20cy%3D%22283%22%20r%3D%220.45%22%20opacity%3D%220.28%22/%3E%3Ccircle%20cx%3D%22510%22%20cy%3D%22161%22%20r%3D%221.1%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22444%22%20r%3D%220.45%22%20opacity%3D%220.15%22/%3E%3Ccircle%20cx%3D%22573%22%20cy%3D%2248%22%20r%3D%220.8%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%22702%22%20cy%3D%22165%22%20r%3D%220.65%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%22625%22%20r%3D%220.45%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22256%22%20cy%3D%2252%22%20r%3D%221.1%22%20opacity%3D%220.31%22/%3E%3Ccircle%20cx%3D%22392%22%20cy%3D%22257%22%20r%3D%220.8%22%20opacity%3D%220.17%22/%3E%3Ccircle%20cx%3D%22846%22%20cy%3D%22237%22%20r%3D%220.8%22%20opacity%3D%220.6%22/%3E%3Ccircle%20cx%3D%22708%22%20cy%3D%22209%22%20r%3D%220.8%22%20opacity%3D%220.58%22/%3E%3Ccircle%20cx%3D%22128%22%20cy%3D%22151%22%20r%3D%220.8%22%20opacity%3D%220.46%22/%3E%3Ccircle%20cx%3D%22693%22%20cy%3D%22154%22%20r%3D%221.1%22%20opacity%3D%220.39%22/%3E%3Ccircle%20cx%3D%22147%22%20cy%3D%228%22%20r%3D%220.65%22%20opacity%3D%220.56%22/%3E%3Ccircle%20cx%3D%22719%22%20cy%3D%22391%22%20r%3D%221.1%22%20opacity%3D%220.51%22/%3E%3Ccircle%20cx%3D%22269%22%20cy%3D%2229%22%20r%3D%220.65%22%20opacity%3D%220.37%22/%3E%3Ccircle%20cx%3D%22364%22%20cy%3D%2219%22%20r%3D%220.8%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%22801%22%20cy%3D%22604%22%20r%3D%220.8%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22210%22%20cy%3D%22195%22%20r%3D%221.1%22%20opacity%3D%220.16%22/%3E%3Ccircle%20cx%3D%22449%22%20cy%3D%2266%22%20r%3D%220.45%22%20opacity%3D%220.29%22/%3E%3Ccircle%20cx%3D%22337%22%20cy%3D%22123%22%20r%3D%220.65%22%20opacity%3D%220.28%22/%3E%3Ccircle%20cx%3D%22308%22%20cy%3D%22263%22%20r%3D%220.45%22%20opacity%3D%220.25%22/%3E%3Ccircle%20cx%3D%22205%22%20cy%3D%22234%22%20r%3D%220.65%22%20opacity%3D%220.46%22/%3E%3Ccircle%20cx%3D%22101%22%20cy%3D%22226%22%20r%3D%220.8%22%20opacity%3D%220.35%22/%3E%3Ccircle%20cx%3D%22586%22%20cy%3D%22590%22%20r%3D%220.8%22%20opacity%3D%220.63%22/%3E%3Ccircle%20cx%3D%22162%22%20cy%3D%22187%22%20r%3D%220.65%22%20opacity%3D%220.19%22/%3E%3Ccircle%20cx%3D%22611%22%20cy%3D%22243%22%20r%3D%220.65%22%20opacity%3D%220.28%22/%3E%3Ccircle%20cx%3D%22288%22%20cy%3D%22491%22%20r%3D%220.65%22%20opacity%3D%220.16%22/%3E%3Ccircle%20cx%3D%22768%22%20cy%3D%22365%22%20r%3D%220.8%22%20opacity%3D%220.27%22/%3E%3Ccircle%20cx%3D%22661%22%20cy%3D%22348%22%20r%3D%220.8%22%20opacity%3D%220.5%22/%3E%3Ccircle%20cx%3D%22294%22%20cy%3D%22475%22%20r%3D%220.8%22%20opacity%3D%220.42%22/%3E%3Ccircle%20cx%3D%22460%22%20cy%3D%22478%22%20r%3D%220.8%22%20opacity%3D%220.32%22/%3E%3Ccircle%20cx%3D%22681%22%20cy%3D%22498%22%20r%3D%220.65%22%20opacity%3D%220.15%22/%3E%3Ccircle%20cx%3D%22635%22%20cy%3D%22156%22%20r%3D%220.65%22%20opacity%3D%220.18%22/%3E%3Ccircle%20cx%3D%22435%22%20cy%3D%22377%22%20r%3D%220.8%22%20opacity%3D%220.41%22/%3E%3Ccircle%20cx%3D%22161%22%20cy%3D%22482%22%20r%3D%220.8%22%20opacity%3D%220.17%22/%3E%3Ccircle%20cx%3D%22711%22%20cy%3D%2254%22%20r%3D%221.1%22%20opacity%3D%220.57%22/%3E%3Ccircle%20cx%3D%22236%22%20cy%3D%22616%22%20r%3D%220.65%22%20opacity%3D%220.39%22/%3E%3Ccircle%20cx%3D%22118%22%20cy%3D%22376%22%20r%3D%220.65%22%20opacity%3D%220.5%22/%3E%3Ccircle%20cx%3D%22176%22%20cy%3D%22483%22%20r%3D%221.1%22%20opacity%3D%220.48%22/%3E%3C/svg%3E');
+}
+.console-shell {
+  --ice: #88fae0;
+  --edge: clamp(16px, 5vw, 112px);
+  --top: clamp(60px, 8vh, 82px);
+  --silver: #ecf9fd;
+  --hair: #75bac46e;
+  --glass: linear-gradient(117deg, #0d242cec, #050f1aeb);
+  position: fixed;
+  inset: 0;
+  background: #020510;
+  color: var(--silver);
+  font:
+    clamp(13px, 1vw, 17px) Space,
+    sans-serif;
+  isolation: isolate;
+}
+.console-shell * {
+  box-sizing: border-box;
+}
+.console-view {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  transition: opacity 0.24s ease;
+}
+.console-view[aria-hidden='true'] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.console-load {
+  position: absolute;
+  inset: 45% 0 auto;
+  text-align: center;
+  color: var(--ice);
+}
+.console-nav {
+  height: var(--top);
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 var(--edge);
+  background: linear-gradient(#030a12fa, #040f19ed);
+  border-bottom: 1px solid var(--hair);
+  z-index: 20;
+}
+.console-nav a {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+.identity {
+  font:
+    0.93em Michroma,
+    sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.identity svg,
+.console-nav a:hover,
+.console-nav a[aria-current] {
+  color: var(--ice);
+}
+.console-nav nav {
+  display: flex;
+  gap: 2em;
+  height: 100%;
+  margin: 0 4vw 0 auto;
+}
+.console-nav nav a {
+  position: relative;
+  font-size: 1.07em;
+  letter-spacing: 0.06em;
+  padding: 0 0.75em;
+}
+.console-nav small {
+  font: 11px monospace;
+  opacity: 0.7;
+}
+.console-nav a[aria-current] {
+  background: linear-gradient(transparent, #71ffdd12);
+}
+.console-nav a[aria-current]:after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--ice);
+  box-shadow: 0 0 13px #67fce79c;
+}
+.console-nav .repo {
+  border-left: 1px solid var(--hair);
+  padding-left: 2vw;
+}
+.console-shell :is(.analytics, .ship) {
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  --mint: var(--ice);
+  --line: var(--hair);
+}
+.console-shell .analytics {
+  top: var(--top);
+}
+.console-shell .dashboard {
+  width: auto;
+  margin: 0 var(--edge);
+}
+.console-shell .ship .mission {
+  top: calc(var(--top) + 2.5vh);
+  left: var(--edge);
+}
+.console-shell .ship aside {
+  right: var(--edge);
+  top: calc(var(--top) + 9vh);
+  max-height: calc(70vh - var(--top));
+}
+.console-shell .hud-toggle {
+  position: absolute;
+  top: calc(var(--top) + 2vh);
+  right: var(--edge);
+  z-index: 7;
+  border: 1px solid var(--hair);
+  background: var(--glass);
+  color: var(--ice);
+  padding: 0.5em 1.1em;
+}
+.console-shell .analytics .title {
+  margin-top: 2.5vh;
+}
+.console-shell :is(.ship, .analytics) h1 {
+  font:
+    clamp(22px, 2.25vw, 46px) Michroma,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin: 0.2em 0;
+}
+.console-shell :is(.title, .mission) small,
+.console-shell .analytics small,
+.console-shell .ship .head {
+  font:
+    0.86em Space,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+}
+.console-shell .ship .plate > div,
+.console-shell .analytics .compare,
+.console-shell .metrics .metric-card:not([data-selected='true']),
+.console-shell .trend {
+  background: var(--glass);
+}
+.console-shell .ship .plate:before {
+  width: 42px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ice) 0 4px,
+    transparent 4px 7px
+  );
+}
+.console-shell .ship .rim {
+  top: var(--top);
+  opacity: 0.82;
+}
+.console-shell .ship footer.plate {
+  left: var(--edge);
+  right: var(--edge);
+}
+.console-shell .analytics .compare {
+  box-shadow: inset -2px 0 var(--mint);
+}
+.console-shell .analytics select,
+.console-shell .ship select {
+  border: 1px solid var(--hair);
+  color: var(--silver);
+  background: #081a25;
+  font:
+    0.98em Space,
+    sans-serif;
+  padding: 0.4em;
+}
+@media (max-width: 950px) {
+  .console-shell {
+    --edge: 3vw;
+  }
+  .console-nav nav {
+    gap: 1em;
+    margin-right: 2vw;
+  }
+  .console-nav small {
+    display: none;
+  }
+  .console-shell .ship aside {
+    top: auto;
+    bottom: 21%;
+    max-height: 30%;
+  }
+}
+@media (max-width: 740px) {
+  .console-nav .identity span {
+    display: none;
+  }
+  .console-nav nav {
+    gap: 0.3em;
+  }
+  .console-shell .ship .mission {
+    top: calc(var(--top) + 12px);
+  }
+  .console-shell .hud-toggle {
+    font-size: 12px;
+  }
+  .console-shell .ship .rim {
+    opacity: 0.48;
+  }
+  .console-shell .ship footer.plate {
+    left: 4%;
+    right: 4%;
+  }
+}
+@media (max-width: 440px) {
+  .console-nav nav {
+    margin: 0 auto;
+  }
+  .console-nav .repo {
+    font-size: 11px;
+  }
+  .console-nav nav a {
+    padding: 0 0.42em;
+  }
+  .identity svg {
+    width: 30px;
+  }
+}
+@media (max-height: 600px) and (min-width: 650px) {
+  .console-shell {
+    --top: 42px;
+  }
+  .console-shell .ship aside {
+    top: calc(var(--top) + 46px);
+    max-height: 45%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .console-view {
+    transition: none;
+  }
+}
+
+/* Keep both tabs aligned inside the top arc of the full-height window. */
+.console-shell .ship .rim {
+  inset: 0;
+  opacity: 1;
+}
+.console-shell .ship {
+  background: #01070a;
+}
+.console-nav {
+  inset-inline: 10%;
+  padding-inline: 0;
+  background: transparent;
+  text-shadow: 0 1px 5px #01070a;
+  pointer-events: none;
+}
+.console-nav a { pointer-events: auto; }
+.console-nav a[aria-current] { background: transparent; }
+.console-shell .ship .mission {left:7%;top:max(13vh,calc(var(--top) + 14px))}
+.console-shell .hud-toggle {right:7%}
+@media(max-width:1020px){
+  .console-nav nav {gap:.55em;margin-right:1.3vw}
+  .console-nav .identity {font-size:11px}
+}
+@media(max-width:850px){
+  .console-nav .identity span {display:none}
+}
+@media(max-width:440px){
+  .console-nav nav {gap:0;margin:0 auto;font-size:12px}
+  .console-nav .identity svg {width:24px}
+  .console-nav .repo {font-size:10px}
+  .console-nav nav a {padding:0 .32em}
+}
+
+/* Use the same bundled typeface for readings, time and controls. */
+.console-shell .ship dd,
+.console-shell .ship .stamp,
+.console-shell .ship time,
+.console-shell .console-nav small,
+.console-shell .analytics .delta,
+.console-shell .analytics .caption,
+.console-shell .analytics small {
+  font-family: Space, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.console-shell .ship dd,
+.console-shell .ship .stamp,
+.console-shell .ship time,
+.console-shell .analytics .delta,
+.console-shell .analytics .pair,
+.console-shell .analytics .distinct,
+.console-shell .console-nav small {
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.025em;
+}
+
+.console-shell .ship dd {
+  text-align: right;
+  white-space: nowrap;
+  font-size: 1.04em;
+  line-height: 1.35;
+}
+
+.console-nav :is(nav a, .repo) {
+  font: 400 1.07em Space, sans-serif;
+  letter-spacing: .06em;
+}
+@media(max-width: 600px){
+  .console-nav nav {font-size:inherit}
+  .console-nav :is(nav a, .repo) {font-size:clamp(10px,3vw,13px)}
+}
