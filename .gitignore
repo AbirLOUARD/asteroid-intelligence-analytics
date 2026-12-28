@@ -243,3 +243,12 @@ logs/
 
 # VS Code local configuration
 .vscode/
+
+# Local backups
+cockpit-backup-*/
+menus-backup-*/
+texture_backups/
+
+# Frontend generated files
+frontend/node_modules/
+frontend/dist/

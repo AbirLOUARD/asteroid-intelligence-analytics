@@ -1,0 +1,122 @@
+
+version: 2
+
+models:
+
+  - name: stg_asteroid_trajectories
+    description: >
+      Typed geocentric state vectors and derived
+      physical metrics from NASA JPL Horizons.
+
+    columns:
+
+      - name: asteroid_id
+        data_tests:
+          - not_null
+
+      - name: julian_date_tdb
+        data_tests:
+          - not_null
+
+      - name: trajectory_at_tdb
+        data_tests:
+          - not_null
+
+      - name: x_km
+        data_tests:
+          - not_null
+
+      - name: y_km
+        data_tests:
+          - not_null
+
+      - name: z_km
+        data_tests:
+          - not_null
+
+      - name: vx_km_s
+        data_tests:
+          - not_null
+
+      - name: vy_km_s
+        data_tests:
+          - not_null
+
+      - name: vz_km_s
+        data_tests:
+          - not_null
+
+      - name: distance_km
+        data_tests:
+          - not_null
+
+      - name: velocity_km_s
+        data_tests:
+          - not_null
+
+      - name: reference_frame
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ICRF']
+
+      - name: center_body
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Earth']
+
+      - name: time_scale
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['TDB']
+
+      - name: orbital_solution
+        data_tests:
+          - not_null
+
+  - name: mart_asteroid_trajectories
+    description: >
+      Enriched asteroid trajectory positions
+      prepared for interactive 3D visualization.
+
+    columns:
+
+      - name: trajectory_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: asteroid_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_asteroid')
+                field: asteroid_key
+
+      - name: position_sequence
+        data_tests:
+          - not_null
+
+      - name: proximity_rank
+        data_tests:
+          - not_null
+
+      - name: is_closest_sample
+        data_tests:
+          - not_null
+
+      - name: movement_phase
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - approaching
+                  - receding
+                  - stationary_radial

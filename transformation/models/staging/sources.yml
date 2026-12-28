@@ -1,24 +1,24 @@
+
 version: 2
 
 sources:
   - name: bronze
     schema: bronze
-    description: Raw data extracted from NASA JPL APIs.
 
     tables:
       - name: raw_close_approaches
-        description: Asteroid close approach records from CAD API.
 
       - name: raw_asteroids
-        description: Near-Earth asteroid catalog from SBDB API.
 
       - name: raw_ingestion_metadata
-        description: Metadata of successful ingestion runs.
 
       - name: raw_asteroids_history
-        description: Full historical snapshots of the JPL asteroid catalog.
-      
+
       - name: raw_future_close_approaches
+
+      - name: raw_asteroid_trajectories
         description: >
-          NASA/JPL predicted Earth close approaches
-          for the period 2027-2035.
+          Geocentric asteroid state vectors extracted
+          from NASA JPL Horizons API.
+          Coordinates use the ICRF reference frame,
+          kilometers and seconds, and TDB time.

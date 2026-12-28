@@ -1,11 +1,21 @@
+
 from pathlib import Path
 
-# Project paths
+# ==================================================
+# PROJECT PATHS
+# ==================================================
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 DB_PATH = PROJECT_ROOT / "data" / "asteroid.duckdb"
 
-# CAD configuration
+REQUEST_TIMEOUT = 60
+
+
+# ==================================================
+# NASA/JPL CLOSE APPROACH DATA
+# ==================================================
+
 CAD_URL = "https://ssd-api.jpl.nasa.gov/cad.api"
 
 CAD_PARAMS = {
@@ -14,13 +24,12 @@ CAD_PARAMS = {
     "body": "Earth",
     "kind": "a"
 }
-FUTURE_CAD_PARAMS = {
-    "date-min": "2027-01-01",
-    "date-max": "2035-12-31",
-    "body": "Earth",
-    "kind": "a"
-}
-# SBDB configuration
+
+
+# ==================================================
+# NASA/JPL SMALL-BODY DATABASE
+# ==================================================
+
 SBDB_URL = "https://ssd-api.jpl.nasa.gov/sbdb_query.api"
 
 SBDB_PARAMS = {
@@ -29,4 +38,29 @@ SBDB_PARAMS = {
     "sb-group": "neo"
 }
 
-REQUEST_TIMEOUT = 60
+
+# ==================================================
+# FUTURE CLOSE APPROACHES
+# ==================================================
+
+FUTURE_CAD_PARAMS = {
+    "date-min": "2027-01-01",
+    "date-max": "2035-12-31",
+    "body": "Earth",
+    "kind": "a"
+}
+
+
+# ==================================================
+# NASA/JPL HORIZONS
+# ==================================================
+
+HORIZONS_TARGETS = [
+    {
+        "asteroid_id": 20099942,
+        "designation": "99942",
+        "start_date": "2029-04-12",
+        "stop_date": "2029-04-15",
+        "step_size": "5 m"
+    }
+]
