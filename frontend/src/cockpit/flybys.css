@@ -1,0 +1,318 @@
+.ship dialog.flyby-panel {
+  width: min(460px, 94vw);
+  max-width: none;
+  max-height: none;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  padding: 1px;
+  pointer-events: auto;
+  background: linear-gradient(
+    145deg,
+    #96ffeb,
+    #274356 43%,
+    #245161 70%,
+    #87ffe6
+  );
+  border: 0;
+  clip-path: polygon(
+    20px 0,
+    100% 0,
+    100% calc(100% - 20px),
+    calc(100% - 20px) 100%,
+    0 100%,
+    0 20px
+  );
+  color: #e8faff;
+  font:
+    15px Space,
+    sans-serif;
+}
+.flyby-panel::backdrop {
+  background: #000713ac;
+  backdrop-filter: blur(5px);
+}
+.flyby-body {
+  background: linear-gradient(130deg, #0d2933, #050c19 70%);
+  padding: 18px;
+  clip-path: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 88dvh;
+  overflow: auto;
+}
+.flyby-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: uppercase;
+  font:
+    13px Michroma,
+    sans-serif;
+  letter-spacing: 0.13em;
+  color: #94ffea;
+}
+.ship .flyby-heading button {
+  font-size: 22px;
+  padding: 2px 9px;
+}
+.flyby-body input[type='search'] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #42727a;
+  background: #04101c;
+  color: white;
+  font:
+    16px Space,
+    sans-serif;
+}
+.flyby-body input::placeholder {
+  color: #94b8c6;
+}
+.flyby-filters {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ship .flyby-filters button {
+  border: 1px solid #3d656d;
+  font:
+    13px Space,
+    sans-serif;
+  padding: 6px 10px;
+}
+.ship .flyby-filters button[aria-pressed='true'] {
+  background: #86f8df;
+  color: #051921;
+}
+.ship .flyby-list {
+  overflow-y: auto;
+  min-height: 90px;
+  max-height: 45dvh;
+  scrollbar-color: #528e90 #041320;
+  overscroll-behavior: contain;
+}
+.ship button.flyby-choice {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  padding: 11px;
+  width: 100%;
+  color: #ecffff;
+  border-top: 1px solid #27404e;
+  letter-spacing: 0.02em;
+  font:
+    15px Space,
+    sans-serif;
+}
+.ship .flyby-choice:is(:hover, [aria-pressed='true']) {
+  box-shadow: inset 3px 0 #80f8db;
+  background: #1a474d83;
+  color: #8affeb;
+}
+.flyby-choice span:last-child {
+  text-align: right;
+}
+.flyby-choice em,
+.flyby-note {
+  display: block;
+  color: #a4becb;
+  font:
+    12px Space,
+    sans-serif;
+  margin-top: 3px;
+  letter-spacing: 0.025em;
+}
+.flyby-panel :focus-visible {
+  outline: 2px solid #95ffef;
+  outline-offset: -2px;
+}
+
+.ship .earth-pin {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 2;
+  pointer-events: none;
+  --mint: #96dfff;
+}
+.ship .earth-pin .target {
+  pointer-events: auto;
+  background: #071826ed;
+  color: #c5efff;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.ship .earth-pin .target:hover {
+  background: #15405c;
+  color: white;
+}
+.earth-pin.distant::after {
+  content: '';
+  position: absolute;
+  inset: -9px;
+  width: 16px;
+  height: 16px;
+  border: 1px dashed #98e8ff;
+  border-radius: 50%;
+  box-shadow: 0 0 9px #52cfff78;
+}
+.ship dialog.flyby-panel {
+  width: min(530px, 94vw);
+  padding: 1.5px;
+  clip-path: polygon(
+    29px 0,
+    33% 0,
+    calc(33% + 8px) 7px,
+    72% 7px,
+    calc(72% + 8px) 0,
+    100% 0,
+    100% 76%,
+    calc(100% - 6px) calc(76% + 7px),
+    calc(100% - 6px) calc(100% - 24px),
+    calc(100% - 30px) 100%,
+    0 100%,
+    0 24%,
+    6px calc(24% - 7px),
+    6px 23px
+  );
+  background: linear-gradient(
+    137deg,
+    #8dffe5 0 7%,
+    #44797c 13%,
+    #233b50 42%,
+    #417c86 70%,
+    #9dfff0 96%
+  );
+}
+.flyby-panel::before,
+.flyby-panel::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  width: 89px;
+  height: 6px;
+  left: 40px;
+  top: 1px;
+  background: repeating-linear-gradient(
+    120deg,
+    transparent 0 4px,
+    #94ffe7 4px 10px
+  );
+  filter: drop-shadow(0 0 4px #60ffdb99);
+}
+.flyby-panel::after {
+  inset: auto 45px 1px auto;
+}
+.flyby-panel .flyby-body {
+  background:
+    radial-gradient(ellipse at 15% 0%, #11383f, transparent 65%),
+    linear-gradient(125deg, #091a27, #040b16);
+  padding: 23px 26px 19px;
+  gap: 10px;
+  max-height: 90dvh;
+}
+.flyby-heading {
+  justify-content: start;
+  gap: 12px;
+  letter-spacing: 0.16em;
+}
+.ship .flyby-heading button {
+  margin-left: auto;
+  background: #102d38;
+  color: #9effed;
+  clip-path: polygon(7px 0, 100% 0, 100% 75%, 75% 100%, 0 100%, 0 7px);
+}
+.flyby-panel input[type='search'] {
+  border: 0;
+  border-bottom: 1px solid #408383;
+  padding: 10px 14px;
+  background: #030f1cbd;
+}
+.flyby-panel input[type='search']:focus-visible {
+  outline: 0;
+  border-color: #87ffe5;
+  box-shadow: inset 2px 0 #87ffe5;
+}
+.ship .flyby-filters button {
+  flex: 1 0 auto;
+  padding: 7px 6px;
+  border: 0;
+  clip-path: polygon(
+    7px 0,
+    100% 0,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    0 100%,
+    0 7px
+  );
+  background: #18333f;
+  color: #d0e7f1;
+}
+.ship .flyby-filters button:hover {
+  box-shadow: inset 0 -2px #84efd9;
+}
+.ship .flyby-filters button[aria-pressed='true'] {
+  background: #8ef9df;
+  color: #041729;
+}
+.flyby-toolbar,
+.ship .flyby-toolbar .order {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+  font:
+    12px Space,
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #a8c6d1;
+}
+.ship .flyby-toolbar .order {
+  padding: 5px 10px;
+  color: #86f7e1;
+  border-right: 2px solid #77ebd8;
+  background: #11313888;
+  cursor: pointer;
+}
+.ship .flyby-toolbar .order:hover {
+  background: #194552;
+}
+.ship .flyby-choice {
+  font-variant-numeric: tabular-nums;
+}
+.ship .flyby-choice[aria-pressed='true'] {
+  background: linear-gradient(100deg, #13504e, #0c202f);
+  box-shadow: inset 3px 0 #93ffe6;
+}
+.ship .flyby-choice[aria-pressed='false']:hover {
+  background: #163443;
+  box-shadow: inset 2px 0 #528996;
+}
+.flyby-panel .flyby-note {
+  border-top: 1px solid #345561;
+  padding-top: 10px;
+  letter-spacing: 0.06em;
+}
+@media (max-width: 520px) {
+  .flyby-panel .flyby-body {
+    padding: 20px 17px;
+  }
+  .flyby-heading {
+    font-size: 11px;
+    gap: 7px;
+  }
+  .flyby-panel::before {
+    width: 53px;
+  }
+  .ship .flyby-filters button {
+    padding: 7px 8px;
+  }
+  .flyby-panel .flyby-note {
+    font-size: 11px;
+  }
+}
+@media(min-width:521px){
+  .ship .flyby-filters button {font-size:12px;letter-spacing:0;padding:8px 4px}
+}
