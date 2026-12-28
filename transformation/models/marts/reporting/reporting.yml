@@ -177,3 +177,24 @@ models:
                   - 1_to_5_ld
                   - 5_to_10_ld
                   - 10_plus_ld
+  - name: mart_overview
+    description: >
+      Single-row summary of asteroid catalog,
+      historical-period and future forecast metrics.
+
+    columns:
+      - name: total_asteroids
+        data_tests:
+          - not_null
+
+      - name: total_historical_approaches
+        data_tests:
+          - not_null
+
+      - name: total_future_approaches
+        data_tests:
+          - not_null
+
+      - name: total_pha
+        data_tests:
+          - not_null
