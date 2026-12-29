@@ -30,7 +30,7 @@ python -m serving.explorer_catalog
 echo "=== FRONTEND BUILD ==="
 (
     cd frontend
-    npm run build -- --base=/asteroid-intelligence-analytics/
+    npm run build -- --base=/Asteroid-Observatory/
 )
 
 echo "=== PIPELINE COMPLETED SUCCESSFULLY ==="

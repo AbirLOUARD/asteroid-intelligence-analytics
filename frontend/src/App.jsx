@@ -50,7 +50,7 @@ function Navigation({ page }) {
       </nav>
       <a
         className="repo"
-        href="https://github.com/AbirLOUARD/asteroid-intelligence-analytics"
+        href="https://github.com/AbirLOUARD/Asteroid-Observatory"
         target="_blank"
         rel="noreferrer"
       >

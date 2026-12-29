@@ -4,7 +4,7 @@ A personal project combining my interest in astronomy with data engineering and 
 
 I wanted to explore how astronomical data could be transformed into reliable datasets, meaningful visualizations and an interactive 3D experience.
 
-[Explore the live project →](https://abirlouard.github.io/asteroid-intelligence-analytics/)
+[Explore the live project →](https://abirlouard.github.io/Asteroid-Observatory/)
 
 ![Asteroid Explorer](docs/images/explorer.png)
 
@@ -112,7 +112,7 @@ GitHub Actions orchestrates the entire pipeline, from restoring historical snaps
 
 The pipeline runs daily at 10:17 UTC and can also be triggered manually.
 
-[Pipeline execution history](https://github.com/AbirLOUARD/asteroid-intelligence-analytics/actions)
+[Pipeline execution history](https://github.com/AbirLOUARD/Asteroid-Observatory/actions)
 
 ## Data Sources
 
@@ -136,7 +136,7 @@ All astronomical datasets come from NASA's Jet Propulsion Laboratory.
 ## Project Structure
 
 ```text
-asteroid-intelligence-analytics/
+Asteroid-Observatory/
 ├── ingestion/
 ├── exploration/
 ├── transformation/
@@ -158,9 +158,9 @@ asteroid-intelligence-analytics/
 Requirements: Python 3.12 and Node.js 24.
 
 ```bash
-git clone https://github.com/AbirLOUARD/asteroid-intelligence-analytics.git
+git clone https://github.com/AbirLOUARD/Asteroid-Observatory.git
 
-cd asteroid-intelligence-analytics
+cd Asteroid-Observatory
 
 python -m venv .venv
 source .venv/bin/activate

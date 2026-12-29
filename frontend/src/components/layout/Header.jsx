@@ -91,7 +91,7 @@ export default function Header({ activePage }) {
 
         <a
           className="github-link"
-          href="https://github.com/AbirLOUARD/asteroid-intelligence-analytics"
+          href="https://github.com/AbirLOUARD/Asteroid-Observatory"
           target="_blank"
           rel="noopener noreferrer"
         >
