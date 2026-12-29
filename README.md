@@ -1,7 +1,6 @@
 # Asteroid Observatory
 
 A personal project combining my interest in astronomy with data engineering and data analysis.
-
 I wanted to explore how astronomical data could be transformed into reliable datasets, meaningful visualizations and an interactive 3D experience.
 
 [Explore the live project →](https://abirlouard.github.io/Asteroid-Observatory/)
