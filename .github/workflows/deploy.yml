@@ -1,4 +1,4 @@
-name: Asteroid Intelligence Pipeline
+name: Asteroid Observatory Pipeline
 
 on:
   push:

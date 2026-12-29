@@ -12,7 +12,7 @@ function Navigation({ page }) {
       <a
         className="identity"
         href="#explorer"
-        aria-label="Asteroid Intelligence home"
+        aria-label="Asteroid Observatory home"
       >
         <svg
           viewBox="0 0 48 40"
@@ -33,7 +33,7 @@ function Navigation({ page }) {
           />
           <circle cx="42" cy="7" r="2.5" fill="currentColor" />
         </svg>
-        <span>Asteroid Intelligence</span>
+        <span>Asteroid Observatory</span>
       </a>
       <nav aria-label="Main">
         {['explorer', 'analytics'].map((name, i) => (

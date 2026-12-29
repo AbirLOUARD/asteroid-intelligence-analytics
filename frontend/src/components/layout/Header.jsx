@@ -45,7 +45,7 @@ export default function Header({ activePage }) {
 
         <div>
           <div className="brand-title">
-            ASTEROID INTELLIGENCE
+            ASTEROID OBSERVATORY
           </div>
 
           <div className="brand-subtitle">

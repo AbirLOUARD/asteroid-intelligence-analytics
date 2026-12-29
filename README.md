@@ -1,4 +1,4 @@
-# Asteroid Intelligence Analytics
+# Asteroid Observatory
 
 A personal project combining my interest in astronomy with data engineering and data analysis.
 
