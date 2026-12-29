@@ -201,4 +201,6 @@ Asteroid trajectories and orbital predictions may change as new observations bec
 
 A potentially hazardous asteroid classification does not imply a predicted collision with Earth.
 
-This is an independent project and is not affiliated with NASA.
+## Future Development
+
+This project will continue to evolve beyond Earth, with plans to explore asteroid encounters around other planets in the Solar System, expand the available datasets, and introduce new scientific visualizations.
