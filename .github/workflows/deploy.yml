@@ -1,9 +1,13 @@
-name: Deploy Asteroid Intelligence
+name: Asteroid Intelligence Pipeline
 
 on:
   push:
     branches: [main]
+
   workflow_dispatch:
+
+  schedule:
+    - cron: '17 10 * * *'
 
 permissions:
   contents: read
@@ -12,15 +16,39 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
 
     steps:
-      - name: Checkout repository
+
+      - name: Checkout application
         uses: actions/checkout@v6
+
+      - name: Checkout persistent state
+        uses: actions/checkout@v6
+        with:
+          ref: pipeline-state
+          path: pipeline-state
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
 
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -29,13 +57,61 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
-      - name: Install dependencies
+      - name: Install frontend dependencies
         working-directory: frontend
         run: npm ci
 
-      - name: Build frontend
-        working-directory: frontend
-        run: npm run build -- --base=/asteroid-intelligence-analytics/
+      - name: Restore persistent archives
+        run: |
+          mkdir -p data/pipeline_state
+
+          cp -R pipeline-state/snapshots data/pipeline_state/
+          cp -R pipeline-state/metadata data/pipeline_state/
+
+          python -m ingestion.state restore
+
+      - name: Restore trajectory cache
+        run: |
+          if [ -d pipeline-state/tracks ]; then
+            mkdir -p frontend/public/data/tracks
+            rsync -a pipeline-state/tracks/ frontend/public/data/tracks/
+          fi
+
+          if [ -f pipeline-state/flybys.json ]; then
+            cp pipeline-state/flybys.json frontend/public/data/
+          fi
+
+      - name: Execute data pipeline
+        env:
+          TZ: UTC
+        run: bash refresh_all.sh
+
+      - name: Archive and validate state
+        run: |
+          python -m ingestion.state export
+          python -m ingestion.state validate
+
+      - name: Save persistent state
+        run: |
+          rsync -a data/pipeline_state/ pipeline-state/
+
+          mkdir -p pipeline-state/tracks
+
+          rsync -a frontend/public/data/tracks/ pipeline-state/tracks/
+
+          cp frontend/public/data/flybys.json pipeline-state/
+
+          cd pipeline-state
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add snapshots metadata tracks flybys.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh asteroid data and snapshots"
+            git push origin pipeline-state
+          fi
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -54,6 +130,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
+
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
