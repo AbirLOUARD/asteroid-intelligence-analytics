@@ -1,0 +1,95 @@
+{
+  "run_id": "a744dfb4-ec12-49ab-a768-3c3d7c89765f",
+  "status": "FAILED",
+  "environment": "local",
+  "github_run_id": null,
+  "github_run_attempt": null,
+  "trigger": "manual",
+  "started_at": "2027-01-01T01:21:04.221761+00:00",
+  "finished_at": "2027-01-01T01:21:24.608959+00:00",
+  "duration_seconds": 20.387,
+  "failed_stage": "dbt_build",
+  "stages": [
+    {
+      "stage_name": "nasa_ingestion",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:21:04.223425+00:00",
+      "finished_at": "2027-01-01T01:21:12.883971+00:00",
+      "duration_seconds": 8.661,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "horizons_trajectories",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:21:12.885042+00:00",
+      "finished_at": "2027-01-01T01:21:14.586406+00:00",
+      "duration_seconds": 1.701,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "encounter_ingestion",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:21:14.587248+00:00",
+      "finished_at": "2027-01-01T01:21:16.952157+00:00",
+      "duration_seconds": 2.365,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "dbt_build",
+      "status": "FAILED",
+      "started_at": "2027-01-01T01:21:16.953099+00:00",
+      "finished_at": "2027-01-01T01:21:24.608111+00:00",
+      "duration_seconds": 7.655,
+      "exit_code": 1,
+      "error_type": "CalledProcessError"
+    },
+    {
+      "stage_name": "data_export",
+      "status": "SKIPPED",
+      "started_at": null,
+      "finished_at": null,
+      "duration_seconds": null,
+      "exit_code": null,
+      "error_type": null
+    },
+    {
+      "stage_name": "export_validation",
+      "status": "SKIPPED",
+      "started_at": null,
+      "finished_at": null,
+      "duration_seconds": null,
+      "exit_code": null,
+      "error_type": null
+    },
+    {
+      "stage_name": "encounter_export",
+      "status": "SKIPPED",
+      "started_at": null,
+      "finished_at": null,
+      "duration_seconds": null,
+      "exit_code": null,
+      "error_type": null
+    },
+    {
+      "stage_name": "explorer_catalog",
+      "status": "SKIPPED",
+      "started_at": null,
+      "finished_at": null,
+      "duration_seconds": null,
+      "exit_code": null,
+      "error_type": null
+    },
+    {
+      "stage_name": "frontend_build",
+      "status": "SKIPPED",
+      "started_at": null,
+      "finished_at": null,
+      "duration_seconds": null,
+      "exit_code": null,
+      "error_type": null
+    }
+  ]
+}
