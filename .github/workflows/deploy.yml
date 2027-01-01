@@ -70,11 +70,24 @@ jobs:
 
           python -m ingestion.state restore
 
+      - name: Restore operational history
+        run: |
+          mkdir -p data/operations/runs
+
+          if [ -d pipeline-state/operations/runs ]; then
+            rsync -a \
+              pipeline-state/operations/runs/ \
+              data/operations/runs/
+          fi
+
       - name: Restore trajectory cache
         run: |
           if [ -d pipeline-state/tracks ]; then
             mkdir -p frontend/public/data/tracks
-            rsync -a pipeline-state/tracks/ frontend/public/data/tracks/
+
+            rsync -a \
+              pipeline-state/tracks/ \
+              frontend/public/data/tracks/
           fi
 
           if [ -f pipeline-state/flybys.json ]; then
@@ -82,6 +95,7 @@ jobs:
           fi
 
       - name: Execute data pipeline
+        id: pipeline
         env:
           TZ: UTC
         run: bash refresh_all.sh
@@ -97,7 +111,9 @@ jobs:
 
           mkdir -p pipeline-state/tracks
 
-          rsync -a frontend/public/data/tracks/ pipeline-state/tracks/
+          rsync -a \
+            frontend/public/data/tracks/ \
+            pipeline-state/tracks/
 
           cp frontend/public/data/flybys.json pipeline-state/
 
@@ -111,6 +127,43 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh asteroid data and snapshots"
             git push origin pipeline-state
+          fi
+
+      - name: Checkout latest monitoring state
+        id: monitoring_checkout
+        if: ${{ !cancelled() && (steps.pipeline.outcome == 'success' || steps.pipeline.outcome == 'failure') }}
+        uses: actions/checkout@v6
+        with:
+          ref: pipeline-state
+          path: monitoring-state
+
+      - name: Persist operational history
+        if: ${{ !cancelled() && steps.monitoring_checkout.outcome == 'success' }}
+        run: |
+          if [ ! -d data/operations/runs ]; then
+            echo "No execution archives found"
+            exit 0
+          fi
+
+          mkdir -p monitoring-state/operations/runs
+
+          rsync -a \
+            --ignore-existing \
+            --include='*.json' \
+            --exclude='*' \
+            data/operations/runs/ \
+            monitoring-state/operations/runs/
+
+          cd monitoring-state
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add operations/runs/
+
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: archive pipeline execution metadata"
+            git push origin HEAD:pipeline-state
           fi
 
       - name: Configure GitHub Pages
