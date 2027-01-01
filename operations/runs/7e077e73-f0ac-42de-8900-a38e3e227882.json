@@ -1,0 +1,95 @@
+{
+  "run_id": "7e077e73-f0ac-42de-8900-a38e3e227882",
+  "status": "SUCCESS",
+  "environment": "github_actions",
+  "github_run_id": "53070478401",
+  "github_run_attempt": "1",
+  "trigger": "push",
+  "started_at": "2027-01-01T01:39:56.736836+00:00",
+  "finished_at": "2027-01-01T01:40:20.123810+00:00",
+  "duration_seconds": 23.387,
+  "failed_stage": null,
+  "stages": [
+    {
+      "stage_name": "nasa_ingestion",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:39:56.737079+00:00",
+      "finished_at": "2027-01-01T01:40:03.701052+00:00",
+      "duration_seconds": 6.964,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "horizons_trajectories",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:40:03.701632+00:00",
+      "finished_at": "2027-01-01T01:40:04.781060+00:00",
+      "duration_seconds": 1.079,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "encounter_ingestion",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:40:04.781651+00:00",
+      "finished_at": "2027-01-01T01:40:06.535146+00:00",
+      "duration_seconds": 1.754,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "dbt_build",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:40:06.536477+00:00",
+      "finished_at": "2027-01-01T01:40:15.161236+00:00",
+      "duration_seconds": 8.625,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "data_export",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:40:15.161841+00:00",
+      "finished_at": "2027-01-01T01:40:15.864887+00:00",
+      "duration_seconds": 0.703,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "export_validation",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:40:15.865472+00:00",
+      "finished_at": "2027-01-01T01:40:16.374882+00:00",
+      "duration_seconds": 0.509,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "encounter_export",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:40:16.375459+00:00",
+      "finished_at": "2027-01-01T01:40:16.809675+00:00",
+      "duration_seconds": 0.434,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "explorer_catalog",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:40:16.810261+00:00",
+      "finished_at": "2027-01-01T01:40:18.898649+00:00",
+      "duration_seconds": 2.088,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "frontend_build",
+      "status": "SUCCESS",
+      "started_at": "2027-01-01T01:40:18.899263+00:00",
+      "finished_at": "2027-01-01T01:40:20.123176+00:00",
+      "duration_seconds": 1.224,
+      "exit_code": 0,
+      "error_type": null
+    }
+  ]
+}
