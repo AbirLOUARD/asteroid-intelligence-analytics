@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
+from operations.dbt_monitor import execute_dbt
+
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -89,7 +91,10 @@ def save_run(run, output_path):
 
     temporary_path = output_path.with_suffix(".tmp")
 
-    with temporary_path.open("w", encoding="utf-8") as file:
+    with temporary_path.open(
+        "w",
+        encoding="utf-8",
+    ) as file:
 
         json.dump(
             run,
@@ -111,6 +116,7 @@ def run_pipeline(stages=STAGES, runs_dir=RUNS_DIR):
     pipeline_start = time.perf_counter()
 
     run = {
+        "schema_version": 2,
         "run_id": run_id,
         "status": "RUNNING",
         "environment": (
@@ -148,13 +154,16 @@ def run_pipeline(stages=STAGES, runs_dir=RUNS_DIR):
 
     try:
 
-        for index, (name, command, cwd) in enumerate(stages):
+        for index, (name, command, cwd) in enumerate(
+            stages
+        ):
 
             stage = run["stages"][index]
 
             stage_start = time.perf_counter()
 
             stage["status"] = "RUNNING"
+
             stage["started_at"] = utc_now()
 
             save_run(run, output_path)
@@ -166,11 +175,21 @@ def run_pipeline(stages=STAGES, runs_dir=RUNS_DIR):
 
             try:
 
-                subprocess.run(
-                    command,
-                    cwd=cwd,
-                    check=True,
-                )
+                if name == "dbt_build":
+
+                    execute_dbt(
+                        command,
+                        cwd,
+                        stage,
+                    )
+
+                else:
+
+                    subprocess.run(
+                        command,
+                        cwd=cwd,
+                        check=True,
+                    )
 
                 stage["status"] = "SUCCESS"
                 stage["exit_code"] = 0
@@ -189,7 +208,9 @@ def run_pipeline(stages=STAGES, runs_dir=RUNS_DIR):
                     None,
                 )
 
-                stage["error_type"] = type(error).__name__
+                stage["error_type"] = type(
+                    error
+                ).__name__
 
                 run["failed_stage"] = name
 
@@ -221,6 +242,7 @@ def run_pipeline(stages=STAGES, runs_dir=RUNS_DIR):
         for stage in run["stages"]:
 
             if stage["status"] == "PENDING":
+
                 stage["status"] = "SKIPPED"
 
         raise
