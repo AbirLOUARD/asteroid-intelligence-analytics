@@ -1,0 +1,955 @@
+{
+  "schema_version": 2,
+  "run_id": "2d4f71dc-909f-4327-9e5b-5c345fcf9d39",
+  "status": "SUCCESS",
+  "environment": "github_actions",
+  "github_run_id": "53328190913",
+  "github_run_attempt": "1",
+  "trigger": "schedule",
+  "started_at": "2027-01-02T16:58:06.532767+00:00",
+  "finished_at": "2027-01-02T16:58:23.695184+00:00",
+  "duration_seconds": 17.162,
+  "failed_stage": null,
+  "stages": [
+    {
+      "stage_name": "nasa_ingestion",
+      "status": "SUCCESS",
+      "started_at": "2027-01-02T16:58:06.532971+00:00",
+      "finished_at": "2027-01-02T16:58:09.884659+00:00",
+      "duration_seconds": 3.352,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "horizons_trajectories",
+      "status": "SUCCESS",
+      "started_at": "2027-01-02T16:58:09.885120+00:00",
+      "finished_at": "2027-01-02T16:58:10.548686+00:00",
+      "duration_seconds": 0.664,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "encounter_ingestion",
+      "status": "SUCCESS",
+      "started_at": "2027-01-02T16:58:10.549182+00:00",
+      "finished_at": "2027-01-02T16:58:11.643752+00:00",
+      "duration_seconds": 1.095,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "dbt_build",
+      "status": "SUCCESS",
+      "started_at": "2027-01-02T16:58:11.644143+00:00",
+      "finished_at": "2027-01-02T16:58:19.808310+00:00",
+      "duration_seconds": 8.164,
+      "exit_code": 0,
+      "error_type": null,
+      "data_quality": {
+        "artifact_status": "AVAILABLE",
+        "invocation_id": "03129ce5-d5ab-4f45-921f-53dcaddd7aef",
+        "dbt_version": "1.12.8",
+        "generated_at": "2027-01-02T16:58:19.260675Z",
+        "total_tests": 140,
+        "evaluated_tests": 140,
+        "pass_rate_pct": 100.0,
+        "summary": {
+          "PASS": 140,
+          "FAIL": 0,
+          "WARN": 0,
+          "ERROR": 0,
+          "SKIPPED": 0,
+          "OTHER": 0
+        },
+        "tests": [
+          {
+            "test_id": "test.asteroid_analytics.assert_time_uncertainty_parsing",
+            "status": "PASS",
+            "execution_time_seconds": 0.05731701850891113,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_history_asteroid_id.4a3e8b5de6",
+            "status": "PASS",
+            "execution_time_seconds": 0.08254528045654297,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_history_run_id.55fae208cd",
+            "status": "PASS",
+            "execution_time_seconds": 0.052346229553222656,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_dim_date_date_key.881d0a31b6",
+            "status": "PASS",
+            "execution_time_seconds": 0.06730508804321289,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_dim_date_full_date.598d7b137c",
+            "status": "PASS",
+            "execution_time_seconds": 0.04359245300292969,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_dim_date_date_key.0869fd48f9",
+            "status": "PASS",
+            "execution_time_seconds": 0.04192161560058594,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_dim_date_full_date.fd8739c008",
+            "status": "PASS",
+            "execution_time_seconds": 0.04874706268310547,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_unique_asteroid_snapshot",
+            "status": "PASS",
+            "execution_time_seconds": 0.2547750473022461,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_stg_asteroid_trajectories_reference_frame__ICRF.06f206bc2c",
+            "status": "PASS",
+            "execution_time_seconds": 0.060329437255859375,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_stg_asteroid_trajectories_time_scale__TDB.bdee993563",
+            "status": "PASS",
+            "execution_time_seconds": 0.05254364013671875,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_stg_asteroid_trajectories_center_body__Earth.1786964e1e",
+            "status": "PASS",
+            "execution_time_seconds": 0.10152602195739746,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_trajectory_physics",
+            "status": "PASS",
+            "execution_time_seconds": 0.04101300239562988,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_trajectory_time_continuity",
+            "status": "PASS",
+            "execution_time_seconds": 0.04328012466430664,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_asteroid_id.2519daf0fc",
+            "status": "PASS",
+            "execution_time_seconds": 0.05945849418640137,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_distance_km.339e8634c1",
+            "status": "PASS",
+            "execution_time_seconds": 0.03611254692077637,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_center_body.cf9c05fd1c",
+            "status": "PASS",
+            "execution_time_seconds": 0.05054593086242676,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_julian_date_tdb.bd498768af",
+            "status": "PASS",
+            "execution_time_seconds": 0.0386810302734375,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_orbital_solution.ecfa0d6c4b",
+            "status": "PASS",
+            "execution_time_seconds": 0.039156198501586914,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_history_row_hash.4e304637f6",
+            "status": "PASS",
+            "execution_time_seconds": 0.4489881992340088,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_reference_frame.3248d44e10",
+            "status": "PASS",
+            "execution_time_seconds": 0.03717207908630371,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_time_scale.088fccf27e",
+            "status": "PASS",
+            "execution_time_seconds": 0.05343151092529297,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_trajectory_at_tdb.f9192d2df0",
+            "status": "PASS",
+            "execution_time_seconds": 0.04405689239501953,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_velocity_km_s.b8cfc2db1e",
+            "status": "PASS",
+            "execution_time_seconds": 0.05272197723388672,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_vx_km_s.f5a82ed392",
+            "status": "PASS",
+            "execution_time_seconds": 0.04300379753112793,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_vy_km_s.9b23e1b653",
+            "status": "PASS",
+            "execution_time_seconds": 0.053198814392089844,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_vz_km_s.4ea4f5052c",
+            "status": "PASS",
+            "execution_time_seconds": 0.042345523834228516,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_y_km.ebef4e73c3",
+            "status": "PASS",
+            "execution_time_seconds": 0.04613375663757324,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_x_km.5e64499f8f",
+            "status": "PASS",
+            "execution_time_seconds": 0.05028033256530762,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroid_trajectories_z_km.c464f3b30d",
+            "status": "PASS",
+            "execution_time_seconds": 0.05032634735107422,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_stg_asteroids_orbital_class__APO__AMO__ATE__IEO.d11fdbdb9c",
+            "status": "PASS",
+            "execution_time_seconds": 0.04206109046936035,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroids_asteroid_designation.fc9884af04",
+            "status": "PASS",
+            "execution_time_seconds": 0.05409431457519531,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_asteroids_asteroid_id.cacba25a86",
+            "status": "PASS",
+            "execution_time_seconds": 0.046382904052734375,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_stg_asteroids_asteroid_id.78dfa9c80a",
+            "status": "PASS",
+            "execution_time_seconds": 0.04105019569396973,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_stg_asteroids_asteroid_designation.24e71867c4",
+            "status": "PASS",
+            "execution_time_seconds": 0.05185580253601074,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_unique_close_approach",
+            "status": "PASS",
+            "execution_time_seconds": 0.046215057373046875,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_close_approaches_asteroid_designation.8b3bb3b167",
+            "status": "PASS",
+            "execution_time_seconds": 0.04843497276306152,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_close_approaches_close_approach_at.65aa1b2cc2",
+            "status": "PASS",
+            "execution_time_seconds": 0.053533315658569336,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_close_approaches_distance_au.4e6ab16eea",
+            "status": "PASS",
+            "execution_time_seconds": 0.05687260627746582,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_close_approaches_julian_date.e15337a476",
+            "status": "PASS",
+            "execution_time_seconds": 0.042092323303222656,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.relationships_stg_close_approaches_asteroid_designation__asteroid_designation__ref_stg_asteroids_.0ba3b25fb4",
+            "status": "PASS",
+            "execution_time_seconds": 0.05949997901916504,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_future_approach_date_range",
+            "status": "PASS",
+            "execution_time_seconds": 0.03853893280029297,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_unique_future_close_approach",
+            "status": "PASS",
+            "execution_time_seconds": 0.05239081382751465,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_future_close_approaches_asteroid_designation.7b6d23ae46",
+            "status": "PASS",
+            "execution_time_seconds": 0.0455927848815918,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_future_close_approaches_close_approach_at.119c8c2495",
+            "status": "PASS",
+            "execution_time_seconds": 0.04846930503845215,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_future_close_approaches_distance_au.be274827dd",
+            "status": "PASS",
+            "execution_time_seconds": 0.04895615577697754,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.relationships_stg_future_close_approaches_asteroid_designation__asteroid_designation__ref_stg_asteroids_.dae74b6856",
+            "status": "PASS",
+            "execution_time_seconds": 0.040540456771850586,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_stg_future_close_approaches_julian_date.e3fbb46dae",
+            "status": "PASS",
+            "execution_time_seconds": 0.049574851989746094,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_int_asteroid_changes_change_type.df908c1dda",
+            "status": "PASS",
+            "execution_time_seconds": 0.06491875648498535,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_int_asteroid_changes_asteroid_id.5da65dcb3f",
+            "status": "PASS",
+            "execution_time_seconds": 0.11487531661987305,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_int_asteroid_snapshot_pairs_comparison_status__READY__SCOPE_MISMATCH__ROW_COUNT_MISMATCH.f05c6f3a94",
+            "status": "PASS",
+            "execution_time_seconds": 0.05746150016784668,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_int_asteroid_snapshot_pairs_comparison_id.88a64d8054",
+            "status": "PASS",
+            "execution_time_seconds": 0.0723268985748291,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_int_asteroid_snapshot_pairs_comparison_status.8fb68b6de8",
+            "status": "PASS",
+            "execution_time_seconds": 0.047307729721069336,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_int_asteroid_changes_asteroid_id.63109330e4",
+            "status": "PASS",
+            "execution_time_seconds": 0.2841305732727051,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_int_asteroid_snapshot_pairs_current_run_id.0ecff885d9",
+            "status": "PASS",
+            "execution_time_seconds": 0.05519819259643555,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_int_asteroid_snapshot_pairs_comparison_id.8bfbca2ff4",
+            "status": "PASS",
+            "execution_time_seconds": 0.07404375076293945,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_int_asteroid_snapshot_pairs_previous_run_id.e0c71501ae",
+            "status": "PASS",
+            "execution_time_seconds": 0.08837628364562988,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_enrichment_preserves_row_count",
+            "status": "PASS",
+            "execution_time_seconds": 0.06687617301940918,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_int_asteroid_snapshot_pairs_current_run_id.cf4aad98aa",
+            "status": "PASS",
+            "execution_time_seconds": 0.08523845672607422,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_int_asteroid_changes_change_type__INSERT__UPDATE__DELETE__UNCHANGED.3ef9f08ec5",
+            "status": "PASS",
+            "execution_time_seconds": 0.6553499698638916,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_dim_asteroid_asteroid_id.a2ba574531",
+            "status": "PASS",
+            "execution_time_seconds": 0.046173810958862305,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_dim_asteroid_asteroid_key.902da9f90c",
+            "status": "PASS",
+            "execution_time_seconds": 0.021371841430664062,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_dim_asteroid_diameter_method__catalog_reported__estimated__unknown.308902124d",
+            "status": "PASS",
+            "execution_time_seconds": 0.058751821517944336,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_dim_asteroid_diameter_method.d955fce010",
+            "status": "PASS",
+            "execution_time_seconds": 0.04195284843444824,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_dim_asteroid_asteroid_id.58530098ad",
+            "status": "PASS",
+            "execution_time_seconds": 0.06242179870605469,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_cdc_reconciliation",
+            "status": "PASS",
+            "execution_time_seconds": 0.7617149353027344,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_dim_asteroid_asteroid_key.6cb8015a36",
+            "status": "PASS",
+            "execution_time_seconds": 0.07101058959960938,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_mart_asteroid_trajectories_movement_phase__approaching__receding__stationary_radial.4a6ed9eed5",
+            "status": "PASS",
+            "execution_time_seconds": 0.06087827682495117,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_trajectories_asteroid_key.99d2fe55d7",
+            "status": "PASS",
+            "execution_time_seconds": 0.07251095771789551,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_trajectories_is_closest_sample.501fbfc477",
+            "status": "PASS",
+            "execution_time_seconds": 0.09721231460571289,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_trajectories_movement_phase.9c597d68b4",
+            "status": "PASS",
+            "execution_time_seconds": 0.0695340633392334,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_trajectories_proximity_rank.94611f02d0",
+            "status": "PASS",
+            "execution_time_seconds": 0.05434989929199219,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_trajectories_position_sequence.dd680ce44d",
+            "status": "PASS",
+            "execution_time_seconds": 0.08438992500305176,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_trajectories_trajectory_key.a945bb8ca4",
+            "status": "PASS",
+            "execution_time_seconds": 0.057065486907958984,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.relationships_mart_asteroid_trajectories_asteroid_key__asteroid_key__ref_dim_asteroid_.f35a759b3a",
+            "status": "PASS",
+            "execution_time_seconds": 0.052910566329956055,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_asteroid_trajectories_trajectory_key.b57ce48796",
+            "status": "PASS",
+            "execution_time_seconds": 0.054938554763793945,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_mart_upcoming_approaches_proximity_category__within_lunar_distance__1_to_5_ld__5_to_10_ld__10_plus_ld.953c2d4780",
+            "status": "PASS",
+            "execution_time_seconds": 0.03315925598144531,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_mart_upcoming_approaches_time_uncertainty_operator_________.9789283ca3",
+            "status": "PASS",
+            "execution_time_seconds": 0.03178882598876953,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_future_approaches_reconciliation",
+            "status": "PASS",
+            "execution_time_seconds": 0.028107166290283203,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_valid_future_distances",
+            "status": "PASS",
+            "execution_time_seconds": 0.029309511184692383,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_valid_future_uncertainty",
+            "status": "PASS",
+            "execution_time_seconds": 0.03670310974121094,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_upcoming_approaches_asteroid_key.ac696023aa",
+            "status": "PASS",
+            "execution_time_seconds": 0.16975975036621094,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_upcoming_approaches_chronological_rank.eff74c8539",
+            "status": "PASS",
+            "execution_time_seconds": 0.1485762596130371,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_upcoming_approaches_close_approach_at.015ffe0fc4",
+            "status": "PASS",
+            "execution_time_seconds": 0.14121174812316895,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_upcoming_approaches_forecast_ingested_at.cf04af4858",
+            "status": "PASS",
+            "execution_time_seconds": 0.04963803291320801,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_upcoming_approaches_future_approach_key.1e81336b5b",
+            "status": "PASS",
+            "execution_time_seconds": 0.04929471015930176,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_upcoming_approaches_forecast_run_id.cca886c7a4",
+            "status": "PASS",
+            "execution_time_seconds": 0.06265139579772949,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_upcoming_approaches_proximity_category.e0e6824295",
+            "status": "PASS",
+            "execution_time_seconds": 0.04946470260620117,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_upcoming_approaches_proximity_rank.801b0b5a5f",
+            "status": "PASS",
+            "execution_time_seconds": 0.05849003791809082,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.relationships_mart_upcoming_approaches_asteroid_key__asteroid_key__ref_dim_asteroid_.b87982016d",
+            "status": "PASS",
+            "execution_time_seconds": 0.04871058464050293,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_upcoming_approaches_chronological_rank.c9a843a078",
+            "status": "PASS",
+            "execution_time_seconds": 0.030509471893310547,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_upcoming_approaches_future_approach_key.279c7c47d9",
+            "status": "PASS",
+            "execution_time_seconds": 0.04971146583557129,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_fct_close_approaches_approach_count__False__1.609b27ec3e",
+            "status": "PASS",
+            "execution_time_seconds": 0.039081573486328125,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_upcoming_approaches_proximity_rank.124b938c6c",
+            "status": "PASS",
+            "execution_time_seconds": 0.04059576988220215,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_valid_approach_distances",
+            "status": "PASS",
+            "execution_time_seconds": 0.0369420051574707,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_fact_preserves_row_count",
+            "status": "PASS",
+            "execution_time_seconds": 0.06167745590209961,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_fct_close_approaches_approach_count.68f58298f1",
+            "status": "PASS",
+            "execution_time_seconds": 0.04923415184020996,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_fct_close_approaches_asteroid_key.69da1dbc2a",
+            "status": "PASS",
+            "execution_time_seconds": 0.05086326599121094,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_fct_close_approaches_close_approach_key.b00a73466d",
+            "status": "PASS",
+            "execution_time_seconds": 0.05563235282897949,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_fct_close_approaches_date_key.eabb455212",
+            "status": "PASS",
+            "execution_time_seconds": 0.060927391052246094,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.relationships_fct_close_approaches_date_key__date_key__ref_dim_date_.01508621ee",
+            "status": "PASS",
+            "execution_time_seconds": 0.047049522399902344,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.relationships_fct_close_approaches_asteroid_key__asteroid_key__ref_dim_asteroid_.1e277a7d81",
+            "status": "PASS",
+            "execution_time_seconds": 0.05405902862548828,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_fct_close_approaches_close_approach_key.951035b6d9",
+            "status": "PASS",
+            "execution_time_seconds": 0.04527902603149414,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_all_ready_comparisons_processed",
+            "status": "PASS",
+            "execution_time_seconds": 0.04834342002868652,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_change_history_reconciliation",
+            "status": "PASS",
+            "execution_time_seconds": 0.03872847557067871,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_changes_history_change_rate_pct.b9e854c304",
+            "status": "PASS",
+            "execution_time_seconds": 0.045273542404174805,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_changes_history_compared_asteroids.4715421e9d",
+            "status": "PASS",
+            "execution_time_seconds": 0.05829954147338867,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_changes_history_comparison_id.6b14957143",
+            "status": "PASS",
+            "execution_time_seconds": 0.045931339263916016,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_changes_history_current_run_id.c0e6031248",
+            "status": "PASS",
+            "execution_time_seconds": 0.04721498489379883,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.relationships_mart_asteroid_changes_history_comparison_id__comparison_id__ref_int_asteroid_snapshot_pairs_.0ba184c71e",
+            "status": "PASS",
+            "execution_time_seconds": 0.05746793746948242,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_asteroid_changes_history_current_run_id.a1dbc671b6",
+            "status": "PASS",
+            "execution_time_seconds": 0.03492426872253418,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_asteroid_changes_history_comparison_id.7abee259f1",
+            "status": "PASS",
+            "execution_time_seconds": 0.05445742607116699,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_annual_approaches_total_approaches.ee6c6dd0c4",
+            "status": "PASS",
+            "execution_time_seconds": 0.04706120491027832,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_annual_approaches_year.9fd482ac99",
+            "status": "PASS",
+            "execution_time_seconds": 0.04312252998352051,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_annual_approaches_year.09b10d7c2b",
+            "status": "PASS",
+            "execution_time_seconds": 0.053549766540527344,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_statistics_asteroid_key.1b41701782",
+            "status": "PASS",
+            "execution_time_seconds": 0.04987978935241699,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_asteroid_statistics_total_approaches.39ebcd8139",
+            "status": "PASS",
+            "execution_time_seconds": 0.04533052444458008,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_asteroid_statistics_asteroid_key.0c45748722",
+            "status": "PASS",
+            "execution_time_seconds": 0.04559326171875,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_valid_quality_metrics",
+            "status": "PASS",
+            "execution_time_seconds": 0.044393301010131836,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_data_quality_affected_percentage.df9e95ee4f",
+            "status": "PASS",
+            "execution_time_seconds": 0.05188798904418945,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_data_quality_metric_name.7ff1495d32",
+            "status": "PASS",
+            "execution_time_seconds": 0.04792356491088867,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_mart_closest_approaches_proximity_category__within_lunar_distance__1_to_5_ld__5_to_10_ld__10_plus_ld.9460a11f81",
+            "status": "PASS",
+            "execution_time_seconds": 0.04384040832519531,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_data_quality_metric_name.c512e8566d",
+            "status": "PASS",
+            "execution_time_seconds": 0.04689741134643555,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_reporting_reconciliation",
+            "status": "PASS",
+            "execution_time_seconds": 0.0503385066986084,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_closest_approaches_close_approach_key.1ded9b65fa",
+            "status": "PASS",
+            "execution_time_seconds": 0.045538902282714844,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_closest_approaches_proximity_category.551f23c8e6",
+            "status": "PASS",
+            "execution_time_seconds": 0.04764533042907715,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_closest_approaches_proximity_rank.d3b5a562a8",
+            "status": "PASS",
+            "execution_time_seconds": 0.05107712745666504,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_closest_approaches_proximity_rank.c378afc8f2",
+            "status": "PASS",
+            "execution_time_seconds": 0.03429675102233887,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_closest_approaches_close_approach_key.aa5cd688d2",
+            "status": "PASS",
+            "execution_time_seconds": 0.04539346694946289,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_overview_single_row",
+            "status": "PASS",
+            "execution_time_seconds": 0.024781227111816406,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.assert_overview_metrics",
+            "status": "PASS",
+            "execution_time_seconds": 0.04610157012939453,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_overview_total_asteroids.560a0e1014",
+            "status": "PASS",
+            "execution_time_seconds": 0.04959225654602051,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_overview_total_future_approaches.b607527d48",
+            "status": "PASS",
+            "execution_time_seconds": 0.05527043342590332,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_overview_total_historical_approaches.3eafb89d3e",
+            "status": "PASS",
+            "execution_time_seconds": 0.039786338806152344,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_overview_total_pha.300e29d193",
+            "status": "PASS",
+            "execution_time_seconds": 0.028695344924926758,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_potentially_hazardous_diameter_category.de17f40e89",
+            "status": "PASS",
+            "execution_time_seconds": 0.04825615882873535,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_potentially_hazardous_asteroid_key.c7ce13ddfe",
+            "status": "PASS",
+            "execution_time_seconds": 0.05188751220703125,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_mart_potentially_hazardous_is_potentially_hazardous__False__True.4fb28b719a",
+            "status": "PASS",
+            "execution_time_seconds": 0.054454803466796875,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.accepted_values_mart_potentially_hazardous_diameter_category__unknown__under_140m__140m_to_1km__1km_to_10km__10km_plus.4bb2ee33c8",
+            "status": "PASS",
+            "execution_time_seconds": 0.05545830726623535,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.not_null_mart_potentially_hazardous_is_potentially_hazardous.e7418dbe04",
+            "status": "PASS",
+            "execution_time_seconds": 0.025435924530029297,
+            "affected_rows": 0
+          },
+          {
+            "test_id": "test.asteroid_analytics.unique_mart_potentially_hazardous_asteroid_key.6aee40312d",
+            "status": "PASS",
+            "execution_time_seconds": 0.018171072006225586,
+            "affected_rows": 0
+          }
+        ]
+      }
+    },
+    {
+      "stage_name": "data_export",
+      "status": "SUCCESS",
+      "started_at": "2027-01-02T16:58:19.809337+00:00",
+      "finished_at": "2027-01-02T16:58:20.377464+00:00",
+      "duration_seconds": 0.568,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "export_validation",
+      "status": "SUCCESS",
+      "started_at": "2027-01-02T16:58:20.378505+00:00",
+      "finished_at": "2027-01-02T16:58:20.818200+00:00",
+      "duration_seconds": 0.44,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "encounter_export",
+      "status": "SUCCESS",
+      "started_at": "2027-01-02T16:58:20.819266+00:00",
+      "finished_at": "2027-01-02T16:58:21.203929+00:00",
+      "duration_seconds": 0.385,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "explorer_catalog",
+      "status": "SUCCESS",
+      "started_at": "2027-01-02T16:58:21.205001+00:00",
+      "finished_at": "2027-01-02T16:58:22.995698+00:00",
+      "duration_seconds": 1.791,
+      "exit_code": 0,
+      "error_type": null
+    },
+    {
+      "stage_name": "frontend_build",
+      "status": "SUCCESS",
+      "started_at": "2027-01-02T16:58:22.996797+00:00",
+      "finished_at": "2027-01-02T16:58:23.694086+00:00",
+      "duration_seconds": 0.697,
+      "exit_code": 0,
+      "error_type": null
+    }
+  ]
+}
